@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>É AQUI UAI MOBILE — Busca Direta de Quadra na Rua (Goiânia Completa)</title>
+  <style>
+    /* Ajustes dedicados para uso no celular (Mobile) */
+    .mobile-banner {
+      background: #14261d;
+      border: 1px solid #00e676;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #b9f6ca;
+    }
+    html, body { max-width: 100%; overflow-x: clip; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+
+    @media (max-width: 768px) {
+      body { margin: 10px auto; padding: 0 10px; font-size: 14px; }
+      h1 { font-size: 20px; }
+      textarea { height: 125px; font-size: 14px; }
+      .actions { gap: 8px; }
+      button, .file-btn { padding: 11px 14px; font-size: 13px; flex: 1 1 auto; justify-content: center; }
+      .export-dropdown { flex: 1 1 auto; }
+      .export-dropdown > button { width: 100%; }
+
+      /* Em telas de celular, cada linha vira um cartão vertical completo (sem precisar arrastar pro lado) */
+      .table-wrap { overflow-x: visible; border-radius: 0; }
+      table, thead, tbody, th, tr, td { display: block; width: 100%; box-sizing: border-box; }
+      thead { display: none; }
+      table { background: transparent; border-radius: 0; }
+      tr {
+        background: #1c1c1c;
+        border: 1px solid #333;
+        border-left: 4px solid #00e676;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+      }
+      td {
+        border: none;
+        border-bottom: 1px solid #282828;
+        padding: 6px 2px;
+        font-size: 13px;
+        white-space: normal;
+        word-break: break-word;
+      }
+      td:last-child { border-bottom: none; padding-top: 8px; }
+      td[data-label]::before {
+        content: attr(data-label) ": ";
+        color: #80cbc4;
+        font-weight: 700;
+        display: block;
+        font-size: 11.5px;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .links a { padding: 8px 14px; font-size: 13px; margin-right: 10px; }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #f1f1f1;
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 18px;
+    }
+    h1 { color: #00e676; margin-bottom: 4px; font-size: 24px; }
+    .sub { color: #aaa; font-size: 14px; margin-bottom: 16px; }
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .base-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge-ok {
+      background: #1b5e20;
+      color: #a5d6a7;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .badge-warn {
+      background: #4e342e;
+      color: #ffcc80;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    textarea {
+      width: 100%;
+      height: 160px;
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: "Consolas", monospace;
+      font-size: 15px;
+      box-sizing: border-box;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    textarea:focus { outline: none; border-color: #00e676; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    button, .file-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-green { background: #00e676; color: #000; }
+    .btn-green:hover { background: #00c853; }
+    .btn-blue { background: #2979ff; color: #fff; }
+    .btn-blue:hover { background: #2962ff; }
+    .btn-purple { background: #7c4dff; color: #fff; }
+    .btn-purple:hover { background: #651fff; }
+    .btn-clear { background: #2c2c2c; color: #ccc; }
+    .btn-clear:hover { background: #3a3a3a; }
+    .file-btn { background: #37474f; color: #fff; }
+    .file-btn:hover { background: #455a64; }
+
+    .export-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .export-menu {
+      display: none;
+      position: absolute;
+      top: 108%;
+      left: 0;
+      background: #252525;
+      border: 1px solid #444;
+      border-radius: 8px;
+      min-width: 240px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      z-index: 100;
+      overflow: hidden;
+    }
+    .export-menu.show { display: block; }
+    .export-menu button {
+      width: 100%;
+      background: transparent;
+      color: #f1f1f1;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 0;
+      border-bottom: 1px solid #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .export-menu button:last-child { border-bottom: none; }
+    .export-menu button:hover { background: #333; color: #00e676; }
+
+    #statusMsg { color: #ffd54f; font-size: 14px; font-weight: 500; }
+
+    .alerta-rua-box {
+      display: none;
+      background: #2b2111;
+      border: 1px solid #ffa726;
+      border-left: 5px solid #ff9800;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #ffe0b2;
+      line-height: 1.5;
+    }
+    .alerta-rua-box.show { display: block; }
+    .alerta-rua-box strong { color: #ffb74d; }
+    .alerta-item {
+      margin-top: 4px;
+      padding-left: 8px;
+      border-left: 2px solid #fb8c00;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1c1c1c;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #2b2b2b;
+      text-align: left;
+    }
+    th { background: #263238; color: #80cbc4; }
+    .tag-rua-exata {
+      background: #00e676;
+      color: #000;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .tag-rua-vizinha {
+      background: #ffca28;
+      color: #000;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .tag-quadra {
+      background: #29b6f6;
+      color: #000;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .tag-rua {
+      background: #ff9800;
+      color: #000;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .tag-erro {
+      background: #d32f2f;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .aviso-inline {
+      display: block;
+      margin-top: 5px;
+      color: #ffd54f;
+      font-size: 12px;
+      font-weight: normal;
+    }
+    .aviso-sufixo {
+      display: block;
+      margin-top: 4px;
+      color: #80cbc4;
+      font-size: 12px;
+      font-weight: normal;
+    }
+    .links a {
+      display: inline-block;
+      margin-right: 8px;
+      margin-bottom: 4px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .link-maps { background: #1565c0; color: #fff; }
+    .link-waze { background: #00838f; color: #fff; }
+    details { margin-bottom: 14px; }
+    summary { cursor: pointer; color: #90a4ae; font-size: 13px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      background: #252525;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    input[type="text"]:focus { outline: none; border-color: #7c4dff; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #1e1e1e;
+      border: 1px solid #3c3c3c;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 20px;
+      background: #262626;
+      border-bottom: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 { margin: 0; font-size: 18px; color: #b388ff; }
+    .modal-close {
+      background: transparent;
+      color: #aaa;
+      font-size: 20px;
+      padding: 4px 10px;
+    }
+    .modal-close:hover { color: #fff; }
+
+    .modal-tabs {
+      display: flex;
+      background: #181818;
+      border-bottom: 1px solid #333;
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: #aaa;
+      padding: 12px;
+      border-radius: 0;
+      justify-content: center;
+      border-bottom: 3px solid transparent;
+      font-size: 14px;
+    }
+    .tab-btn:hover { background: #222; color: #fff; }
+    .tab-btn.active {
+      color: #00e676;
+      border-bottom-color: #00e676;
+      background: #1e1e1e;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #ddd;
+      background: #252525;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #343434;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #00e676;
+      cursor: pointer;
+    }
+    .results-list {
+      border: 1px solid #333;
+      border-radius: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      background: #161616;
+    }
+    .result-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid #262626;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s;
+    }
+    .result-item:last-child { border-bottom: none; }
+    .result-item:hover { background: #262626; }
+    .result-item.selected {
+      background: #2e1f5e;
+      border-left: 4px solid #7c4dff;
+    }
+    .result-item .item-titulo { font-weight: bold; color: #fff; font-size: 14px; }
+    .result-item .item-sub { color: #80cbc4; font-size: 12px; margin-top: 2px; }
+    .result-item .coord-sub { color: #999; font-size: 12px; font-family: monospace; white-space: nowrap; }
+
+    .quadras-rua-box {
+      background: #18221d;
+      border: 1px solid #2e5943;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quadras-rua-box.show { display: flex; }
+    .quadras-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .qd-chip {
+      background: #26382f;
+      color: #a5d6a7;
+      border: 1px solid #3c6e53;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .qd-chip:hover { background: #00c853; color: #000; }
+    .qd-chip.active {
+      background: #00e676;
+      color: #000;
+      border-color: #00e676;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: #262626;
+      border-top: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px;"><h1 style="margin:0;">É AQUI UAI</h1><span style="background:#00e676;color:#000;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:0.5px;">📱 VERSÃO CELULAR (MOBILE)</span></div><div style="color:#80cbc4;font-size:14px;font-weight:600;margin-bottom:6px;">Busca Direta na Rua em Frente à Quadra — Goiânia Completa</div>
+  <div class="sub">
+    Projeta o pino diretamente <b>na pista da rua buscada em frente à quadra</b>, detecta desmembramentos (ex: <b>68 → 68A, 68B</b>) e avisa se a quadra pertence a outra rua:<br>
+    Exemplos: <code>RUA BF 40 Q68 BAIRRO FLORESTA</code> &nbsp;|&nbsp; <code>RUA VMB 10 Q59 JARDIM LIBERDADE</code> &nbsp;|&nbsp; <code>RUA C152 Q290 JARDIM AMERICA</code>
+  </div>
+
+  <div class="mobile-banner">📱 <b>Edição Celular:</b> Carrega a base automaticamente na 1ª abertura e salva na memória do aparelho para usar rápido na rota.</div>
+  <div class="card base-bar">
+    <div id="baseStatus" class="badge-warn">Verificando base local...</div>
+    <div>
+      <button type="button" class="file-btn" onclick="document.getElementById('jsonInput').click()">
+        📂 Carregar base_goiania_completa.json
+      </button>
+      <input type="file" id="jsonInput" accept=".json,application/json" style="display:none" />
+    </div>
+  </div>
+
+  <textarea id="inputLista" placeholder="Digite aqui, um ponto por linha:
+Rua BF 40 Q68 Bairro Floresta
+Rua VMB 10 Q59 Jardim Liberdade
+Rua C152 Q290 Jardim America"></textarea>
+
+  <div class="actions">
+    <button type="button" class="btn-green" onclick="processarLista()">1. Buscar na Rua / Quadra Exata</button>
+    <button type="button" class="btn-purple" onclick="abrirModalBusca()">🔍 Buscar</button>
+
+    <div class="export-dropdown">
+      <button type="button" class="btn-blue" onclick="toggleExportMenu(event)">2. Exportar Rota ▼</button>
+      <div id="exportMenu" class="export-menu">
+        <button type="button" onclick="exportarPlanilha()">📊 Planilha (CSV / My Maps)</button>
+        <button type="button" onclick="exportarPDF()">📄 PDF (Romaneio p/ Imprimir)</button>
+        <button type="button" onclick="exportarTexto()">📝 Texto (.TXT + Copiar)</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-clear" onclick="limparTudo()">Limpar</button>
+    <span id="statusMsg"></span>
+  </div>
+
+  <div id="alertaRuaBox" class="alerta-rua-box"></div>
+
+  <details>
+    <summary>⚙️ Token Geo360 (opcional — o sistema já usa mapa aberto de Goiânia + Overpass em múltiplos servidores)</summary>
+    <div class="card" style="margin-top:8px;">
+      <label style="font-size:12px; color:#aaa;">Auth Token (Bearer):</label>
+      <input type="text" id="bearerToken" value="462b2fdd-dc47-4ba8-8a0a-472100e98206" style="margin-top:6px;" />
+    </div>
+  </details>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Ponto</th>
+        <th>O que você digitou</th>
+        <th>Rua Validada / Setor</th>
+        <th>Ponto de Parada Calculado</th>
+        <th>Coordenada</th>
+        <th>Precisão</th>
+        <th>Navegar</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaResultados"></tbody>
+  </table>
+  </div>
+
+  <!-- POPUP / MODAL: BUSCAR (POR QUADRA OU POR RUA) -->
+  <div id="modalBusca" class="modal-overlay" onclick="fecharModalFora(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🔍 Pesquisar Endereço / Quadra / Rua</h2>
+        <button type="button" class="modal-close" onclick="fecharModalBusca()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" id="tabBtnQuadra" class="tab-btn active" onclick="mudarAbaModal('quadra')">
+          🏢 Buscar por Quadra
+        </button>
+        <button type="button" id="tabBtnRua" class="tab-btn" onclick="mudarAbaModal('rua')">
+          🛣️ Buscar por Rua
+        </button>
+      </div>
+
+      <!-- ABA 1: BUSCAR POR QUADRA -->
+      <div id="painelAbaQuadra" class="modal-body">
+        <div class="search-row">
+          <input type="text" id="modalInputQuadra" placeholder="Digite o nº da quadra (ex: 68, 290, 59, 40)..." onkeydown="if(event.key==='Enter') filtrarBairrosPorQuadra()" />
+          <button type="button" class="btn-purple" onclick="filtrarBairrosPorQuadra()">Buscar</button>
+        </div>
+
+        <div id="modalContadorQuadra" style="font-size:13px; color:#aaa;">
+          Digite o número da quadra acima (mostra também variações como 68A, 68B, etc.).
+        </div>
+
+        <div id="modalListaBairros" class="results-list"></div>
+
+        <div>
+          <label style="font-size:12px; color:#bbb; display:block; margin-bottom:4px;">
+            Nome da Rua (opcional — se informar, o pino será jogado na pista dessa rua em frente à quadra):
+          </label>
+          <input type="text" id="modalInputRuaOpcional" placeholder="Ex: RUA BF 40 (ou deixe em branco para auto-detectar)" />
+        </div>
+      </div>
+
+      <!-- ABA 2: BUSCAR POR RUA -->
+      <div id="painelAbaRua" class="modal-body" style="display:none;">
+        <div class="search-row">
+          <input type="text" id="modalInputBuscaRua" placeholder="Ex: Rua BF 40, Rua C152, Rua VMB 10, JC 33..." onkeydown="if(event.key==='Enter') pesquisarRuasNoModal()" />
+          <button type="button" class="btn-purple" onclick="pesquisarRuasNoModal()">Buscar Rua</button>
+        </div>
+
+        <label class="check-row" for="chkBuscaExataRua">
+          <input type="checkbox" id="chkBuscaExataRua" checked />
+          <span><b>Buscar exatamente o que digitei</b> (aceita <b>BF40</b> / <b>BF 40</b> e <b>VMB</b> / <b>VM B</b>, mas diferencia <b>UM</b> de <b>1</b>)</span>
+        </label>
+
+        <div id="modalContadorRua" style="font-size:13px; color:#aaa;">
+          Digite o nome ou sigla da rua acima e clique em uma rua da lista para ver as quadras dela.
+        </div>
+
+        <div id="modalListaRuas" class="results-list"></div>
+
+        <div id="boxQuadrasDaRua" class="quadras-rua-box">
+          <div id="tituloQuadrasDaRua" style="font-size:12px; color:#a5d6a7; font-weight:bold;">
+            Quadras próximas a esta rua:
+          </div>
+          <div id="listaChipsQuadras" class="quadras-chips"></div>
+        </div>
+
+        <div>
+          <label style="font-size:12px; color:#bbb; display:block; margin-bottom:4px;">
+            Número da Quadra (clique em uma quadra acima ou digite manualmente):
+          </label>
+          <input type="text" id="modalInputQuadraOpcional" placeholder="Ex: 68 ou 68A (ou deixe vazio se só quiser inserir a rua e o setor)" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="modalSelecionadoTxt" style="font-size:13px; color:#b388ff; font-weight:600;">Nenhum item selecionado</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-clear" onclick="fecharModalBusca()">Cancelar</button>
+          <button type="button" id="btnInserirModal" class="btn-green" onclick="inserirSelecaoNaLista()" disabled>➕ Inserir na Lista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let baseQuadras = [];
+    let resultadosFinais = [];
+    let abaAtualModal = 'quadra';
+    let itemQuadraSelecionado = null;
+    let itemRuaSelecionado = null;
+
+    function abrirBancoLocal() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject('IndexedDB indisponível');
+        const req = indexedDB.open('EAquiUaiDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('bases')) {
+            db.createObjectStore('bases');
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function salvarBaseIndexedDB(dados) {
+      try {
+        const db = await abrirBancoLocal();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction('bases', 'readwrite');
+          tx.objectStore('bases').put(dados, 'goiania_completa');
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(false);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function carregarBaseIndexedDB() {
+      try {
+        const db = await abrirBancoLocal();
+        return new Promise((resolve) => {
+          const tx = db.transaction('bases', 'readonly');
+          const req = tx.objectStore('bases').get('goiania_completa');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function toggleExportMenu(e) {
+      e.stopPropagation();
+      if (!resultadosFinais.length) {
+        alert('Busque os endereços primeiro antes de exportar!');
+        return;
+      }
+      document.getElementById('exportMenu').classList.toggle('show');
+    }
+
+    window.addEventListener('click', () => {
+      const menu = document.getElementById('exportMenu');
+      if (menu) menu.classList.remove('show');
+    });
+
+    function limparTudo() {
+      document.getElementById('inputLista').value = '';
+      document.getElementById('tabelaResultados').innerHTML = '';
+      document.getElementById('statusMsg').textContent = '';
+      const alertaBox = document.getElementById('alertaRuaBox');
+      alertaBox.classList.remove('show');
+      alertaBox.innerHTML = '';
+      resultadosFinais = [];
+    }
+
+    function norm(str) {
+      return String(str || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/\bJARDIM\b/g, 'JD')
+        .replace(/\bPARQUE\b/g, 'PQ')
+        .replace(/\bRESIDENCIAL\b/g, 'RES')
+        .replace(/\bCONJUNTO\b/g, 'CONJ')
+        .replace(/\bSETOR\b/g, 'ST')
+        .replace(/\bBAIRRO\b/g, 'BRO')
+        .replace(/[^A-Z0-9 ]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gerarVariacoesSiglaRua(ruaRaw) {
+      const limpa = norm(ruaRaw).replace(/^(RUA|R|AVENIDA|AV|ALAMEDA|AL|TRAVESSA|TV|VIELA|V)\b\s*/g, '').trim();
+      const setVar = new Set([ruaRaw.trim(), limpa]);
+
+      const sepLetrasNum = limpa
+        .replace(/([A-Z])([0-9])/g, '$1 $2')
+        .replace(/([0-9])([A-Z])/g, '$1 $2')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      setVar.add(sepLetrasNum);
+      setVar.add(sepLetrasNum.replace(/\s+/g, ''));
+
+      const m = sepLetrasNum.match(/^([A-Z]{1,4})(?:\s+(.*))?$/);
+      if (m) {
+        const sigla = m[1];
+        const resto = m[2] ? ' ' + m[2] : '';
+
+        if (m[2]) {
+          setVar.add(`${sigla}-${m[2]}`);
+          setVar.add(`${sigla} ${m[2]}`);
+          setVar.add(`${sigla}${m[2]}`);
+        }
+
+        if (sigla.length >= 2) {
+          const espacada = sigla.split('').join(' ');
+          setVar.add(`${espacada}${resto}`);
+        }
+
+        if (sigla.length >= 3) {
+          const p1 = sigla.slice(0, 2);
+          const p2 = sigla.slice(2);
+          setVar.add(`${p1} ${p2}${resto}`);
+          setVar.add(`${p1}-${p2}${resto}`);
+          if (m[2]) {
+            setVar.add(`${p1} ${p2}-${m[2]}`);
+          }
+        }
+      }
+
+      return Array.from(setVar).filter(Boolean);
+    }
+
+    function ehMesmaRua(ruaDigitada, ruaCandidata) {
+      const limparPrefixo = (s) => norm(s)
+        .replace(/^(RUA|R|AVENIDA|AV|ALAMEDA|AL|TRAVESSA|TV|VIELA|V|ESTRADA|EST|PRACA|PC)\b\s*/g, '')
+        .replace(/\b(DE|DA|DO|DAS|DOS)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const alvoNorm = limparPrefixo(ruaDigitada);
+      const candNorm = limparPrefixo(ruaCandidata);
+
+      if (!alvoNorm || !candNorm) return false;
+
+      const compAlvo = alvoNorm.replace(/\s+/g, '');
+      const compCand = candNorm.replace(/\s+/g, '');
+
+      if (compAlvo === compCand) return true;
+
+      const numsAlvo = (alvoNorm.match(/[0-9]+/g) || []).map(n => String(parseInt(n, 10)));
+      const numsCand = (candNorm.match(/[0-9]+/g) || []).map(n => String(parseInt(n, 10)));
+
+      if (numsAlvo.length > 0) {
+        if (numsAlvo.length !== numsCand.length) return false;
+        if (!numsAlvo.every((n, idx) => n === numsCand[idx])) return false;
+
+        const letrasAlvo = compAlvo.replace(/[0-9]/g, '');
+        const letrasCand = compCand.replace(/[0-9]/g, '');
+        return letrasAlvo === letrasCand;
+      }
+
+      const tokensAlvo = alvoNorm.split(' ').filter(Boolean);
+      const tokensCand = candNorm.split(' ').filter(Boolean);
+      return tokensAlvo.length === tokensCand.length && tokensAlvo.every((t, i) => t === tokensCand[i]);
+    }
+
+    function normQuadra(q) {
+      let s = String(q || '').toUpperCase().replace(/\b(QD|QUADRA|Q)\b/g, '').replace(/[^A-Z0-9]/g, '').trim();
+      if (/^0+\d+[A-Z]*$/.test(s)) s = s.replace(/^0+/, '');
+      return s;
+    }
+
+    function ehVariacaoQuadra(qBase, qCandidata) {
+      if (!qBase || !qCandidata) return false;
+      if (!qCandidata.startsWith(qBase)) return false;
+      const sufixo = qCandidata.slice(qBase.length);
+      return sufixo.length > 0 && /^[A-Z]+$/.test(sufixo);
+    }
+
+    function getBairro(item) { return item.b || item.bairro || ''; }
+    function getQuadra(item) { return item.q || item.quadra || ''; }
+    function getQuadraCad(item) { return item.qc || item.quadra_cad || ''; }
+
+    function distanciaMetros(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function projetarPontoNoSegmento(pLat, pLng, aLat, aLng, bLat, bLng) {
+      const cosLat = Math.cos(pLat * Math.PI / 180);
+      const px = pLng * cosLat, py = pLat;
+      const ax = aLng * cosLat, ay = aLat;
+      const bx = bLng * cosLat, by = bLat;
+
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+
+      let t = 0;
+      if (lenSq > 0) {
+        t = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+        t = Math.max(0, Math.min(1, t));
+      }
+
+      const projLat = ay + t * dy;
+      const projLng = (ax + t * dx) / cosLat;
+      const dist = distanciaMetros(pLat, pLng, projLat, projLng);
+
+      return { lat: projLat, lng: projLng, dist };
+    }
+
+    const cacheRuasLocal = new Map();
+
+    async function consultarViasEmLoteOverpass(pontosQuadra) {
+      if (!pontosQuadra.length) return [];
+
+      const clusters = [];
+      for (const pt of pontosQuadra) {
+        let clusterAlvo = clusters.find(c =>
+          distanciaMetros(c.lat, c.lng, pt.lat, pt.lng) <= 2200
+        );
+        if (!clusterAlvo) {
+          clusterAlvo = { lat: pt.lat, lng: pt.lng, pontos: [pt] };
+          clusters.push(clusterAlvo);
+        } else {
+          clusterAlvo.pontos.push(pt);
+          clusterAlvo.lat = clusterAlvo.pontos.reduce((s, p) => s + p.lat, 0) / clusterAlvo.pontos.length;
+          clusterAlvo.lng = clusterAlvo.pontos.reduce((s, p) => s + p.lng, 0) / clusterAlvo.pontos.length;
+        }
+      }
+
+      const endpoints = [
+        'https://overpass-api.de/api/interpreter',
+        'https://overpass.kumi.systems/api/interpreter',
+        'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+      ];
+
+      const todasVias = [];
+
+      await Promise.all(clusters.map(async (cluster, idx) => {
+        const filtrosAround = cluster.pontos
+          .map(p => `way(around:260,${p.lat.toFixed(6)},${p.lng.toFixed(6)})["highway"]["highway"!~"footway|path|steps|cycleway|service"];`)
+          .join('');
+        const queryOverpass = `[out:json][timeout:18];(${filtrosAround});out body geom;`;
+
+        for (let t = 0; t < endpoints.length; t++) {
+          const url = endpoints[(idx + t) % endpoints.length];
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 14000);
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: 'data=' + encodeURIComponent(queryOverpass),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+
+            const data = await res.json();
+            if (data && Array.isArray(data.elements) && data.elements.length > 0) {
+              todasVias.push(...data.elements);
+              break;
+            }
+          } catch (e) {}
+        }
+      }));
+
+      const mapaWays = new Map();
+      for (const w of todasVias) {
+        if (w.id && !mapaWays.has(w.id)) {
+          mapaWays.set(w.id, w);
+        }
+      }
+      return Array.from(mapaWays.values());
+    }
+
+    function resolverPontoComViasEmMemoria(latQuadra, lngQuadra, ruaInput, ruaOficial, ruaApiObj, bairroQuadra, waysEmMemoria) {
+      const nomesAlvo = [ruaInput, ruaOficial].filter(n => n && n !== 'RUA S/N');
+
+      let melhorNaRuaBuscada = null;
+      let melhorRuaVizinha = null;
+      const segmentosSemNome = [];
+
+      for (const via of waysEmMemoria) {
+        const geom = via.geometry || [];
+        if (geom.length < 2) continue;
+
+        const p0 = geom[0];
+        if (Math.abs(p0.lat - latQuadra) > 0.008 || Math.abs(p0.lon - lngQuadra) > 0.008) {
+          const perto = geom.some(g => Math.abs(g.lat - latQuadra) <= 0.004 && Math.abs(g.lon - lngQuadra) <= 0.004);
+          if (!perto) continue;
+        }
+
+        const nomeViaRaw = (via.tags && (via.tags.name || via.tags.alt_name || via.tags.short_name))
+          ? (via.tags.name || via.tags.alt_name || via.tags.short_name).trim()
+          : '';
+        const nomeVia = nomeViaRaw.toUpperCase();
+        const ehRuaBuscada = nomeVia && nomesAlvo.some(alvo => ehMesmaRua(alvo, nomeVia));
+
+        for (let i = 0; i < geom.length - 1; i++) {
+          const p1 = geom[i];
+          const p2 = geom[i + 1];
+          const proj = projetarPontoNoSegmento(latQuadra, lngQuadra, p1.lat, p1.lon, p2.lat, p2.lon);
+          if (proj.dist > 320) continue;
+
+          if (ehRuaBuscada) {
+            if (!melhorNaRuaBuscada || proj.dist < melhorNaRuaBuscada.dist) {
+              melhorNaRuaBuscada = { lat: proj.lat, lng: proj.lng, dist: proj.dist, nomeVia };
+            }
+          } else if (!nomeVia) {
+            segmentosSemNome.push(proj);
+          } else {
+            if (!melhorRuaVizinha || proj.dist < melhorRuaVizinha.dist) {
+              melhorRuaVizinha = { lat: proj.lat, lng: proj.lng, dist: proj.dist, nomeVia };
+            }
+          }
+        }
+      }
+
+      if (melhorNaRuaBuscada && melhorNaRuaBuscada.dist <= 280) {
+        return {
+          tipo: 'EXATA_NA_RUA',
+          lat: melhorNaRuaBuscada.lat,
+          lng: melhorNaRuaBuscada.lng,
+          nomeVia: melhorNaRuaBuscada.nomeVia,
+          dist: melhorNaRuaBuscada.dist
+        };
+      }
+
+      const latApi = ruaApiObj && ruaApiObj.latitude ? parseFloat(ruaApiObj.latitude) : null;
+      const lngApi = ruaApiObj && ruaApiObj.longitude ? parseFloat(ruaApiObj.longitude) : null;
+      const distApiQuadra = (latApi && lngApi) ? distanciaMetros(latQuadra, lngQuadra, latApi, lngApi) : null;
+
+      const bairroApiNorm = norm(ruaApiObj ? (ruaApiObj.bairro || ruaApiObj.nome_bairro || '') : '');
+      const bairroQdNorm = norm(bairroQuadra || '');
+      const mesmoSetor = bairroApiNorm && bairroQdNorm && (
+        bairroApiNorm === bairroQdNorm ||
+        bairroApiNorm.includes(bairroQdNorm) ||
+        bairroQdNorm.includes(bairroApiNorm)
+      );
+
+      if (nomesAlvo.length > 0 && ((mesmoSetor && (distApiQuadra === null || distApiQuadra <= 3500)) || (distApiQuadra !== null && distApiQuadra <= 1500))) {
+        if (segmentosSemNome.length > 0) {
+          segmentosSemNome.sort((a, b) => {
+            if (latApi && lngApi) {
+              const scoreA = a.dist + distanciaMetros(a.lat, a.lng, latApi, lngApi) * 0.25;
+              const scoreB = b.dist + distanciaMetros(b.lat, b.lng, latApi, lngApi) * 0.25;
+              return scoreA - scoreB;
+            }
+            return a.dist - b.dist;
+          });
+          const melhorSemNome = segmentosSemNome[0];
+          if (melhorSemNome.dist <= 220) {
+            return {
+              tipo: 'EXATA_NA_RUA',
+              lat: melhorSemNome.lat,
+              lng: melhorSemNome.lng,
+              nomeVia: ruaOficial || ruaInput.toUpperCase(),
+              dist: melhorSemNome.dist
+            };
+          }
+        }
+
+        return {
+          tipo: 'EXATA_NA_RUA',
+          lat: latQuadra,
+          lng: lngQuadra,
+          nomeVia: ruaOficial || ruaInput.toUpperCase(),
+          dist: 0,
+          semProjecao: true
+        };
+      }
+
+      if (melhorRuaVizinha && melhorRuaVizinha.dist <= 260) {
+        return {
+          tipo: 'RUA_VIZINHA',
+          lat: melhorRuaVizinha.lat,
+          lng: melhorRuaVizinha.lng,
+          nomeVia: melhorRuaVizinha.nomeVia,
+          dist: melhorRuaVizinha.dist
+        };
+      }
+
+      return null;
+    }
+
+    function atualizarStatusBase() {
+      const el = document.getElementById('baseStatus');
+      if (!el) return;
+      if (baseQuadras.length > 0) {
+        const setores = new Set(baseQuadras.map(x => getBairro(x))).size;
+        el.className = 'badge-ok';
+        el.textContent = `✅ Base Oficial Ativa: ${baseQuadras.length} quadras em ${setores} setores prontas na memória!`;
+      } else {
+        el.className = 'badge-warn';
+        el.textContent = '⚠️ Clique ao lado e carregue o arquivo base_goiania_completa.json uma única vez.';
+      }
+    }
+
+    async function inicializarBase() {
+      const el = document.getElementById('baseStatus');
+      try {
+        const doDb = await carregarBaseIndexedDB();
+        if (Array.isArray(doDb) && doDb.length > 0) {
+          baseQuadras = doDb;
+          atualizarStatusBase();
+          return;
+        }
+        const salvo = localStorage.getItem('eaquiuai_base_gyn');
+        if (salvo) {
+          baseQuadras = JSON.parse(salvo);
+          await salvarBaseIndexedDB(baseQuadras);
+          atualizarStatusBase();
+          return;
+        }
+      } catch (e) {}
+
+      // Se não há base salva no aparelho, baixa automaticamente o base_goiania_completa.json hospedado junto com o index.html
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          if (el) {
+            el.className = 'badge-warn';
+            el.textContent = '⏳ Baixando base_goiania_completa.json automaticamente...';
+          }
+          const res = await fetch('./base_goiania_completa.json');
+          if (res.ok) {
+            const dados = await res.json();
+            if (Array.isArray(dados) && dados.length > 0) {
+              baseQuadras = dados;
+              await salvarBaseIndexedDB(dados);
+              atualizarStatusBase();
+              document.getElementById('statusMsg').textContent = 'Base oficial baixada e salva automaticamente no dispositivo!';
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      atualizarStatusBase();
+    }
+
+    inicializarBase();
+
+    document.getElementById('jsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('statusMsg').textContent = 'Lendo arquivo JSON...';
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const dados = JSON.parse(ev.target.result);
+          if (!Array.isArray(dados)) throw new Error("Formato inválido: o JSON precisa ser uma lista.");
+          baseQuadras = dados;
+          atualizarStatusBase();
+
+          const salvouDb = await salvarBaseIndexedDB(dados);
+          if (salvouDb) {
+            document.getElementById('statusMsg').textContent = 'Base de Goiânia carregada e salva na memória permanente!';
+          } else {
+            try {
+              localStorage.setItem('eaquiuai_base_gyn', JSON.stringify(dados));
+              document.getElementById('statusMsg').textContent = 'Base de Goiânia carregada e salva!';
+            } catch (quotaErr) {
+              document.getElementById('statusMsg').textContent = 'Base carregada para esta sessão.';
+            }
+          }
+        } catch (err) {
+          alert('Erro ao ler JSON: ' + err.message);
+          document.getElementById('statusMsg').textContent = 'Falha ao carregar o arquivo JSON.';
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    function abrirModalBusca() {
+      itemQuadraSelecionado = null;
+      itemRuaSelecionado = null;
+      document.getElementById('modalInputQuadra').value = '';
+      document.getElementById('modalInputRuaOpcional').value = '';
+      document.getElementById('modalListaBairros').innerHTML = '';
+      document.getElementById('modalContadorQuadra').textContent = 'Digite o número da quadra acima (mostra também variações como 68A, 68B, etc.).';
+
+      document.getElementById('modalInputBuscaRua').value = '';
+      document.getElementById('modalInputQuadraOpcional').value = '';
+      document.getElementById('modalListaRuas').innerHTML = '';
+      document.getElementById('boxQuadrasDaRua').classList.remove('show');
+      document.getElementById('listaChipsQuadras').innerHTML = '';
+      document.getElementById('modalContadorRua').textContent = 'Digite o nome ou sigla da rua acima e clique em uma rua para ver as quadras dela.';
+
+      document.getElementById('modalSelecionadoTxt').textContent = 'Nenhum item selecionado';
+      document.getElementById('btnInserirModal').disabled = true;
+      document.getElementById('modalBusca').classList.add('open');
+
+      mudarAbaModal(abaAtualModal);
+    }
+
+    function mudarAbaModal(aba) {
+      abaAtualModal = aba;
+      document.getElementById('tabBtnQuadra').classList.toggle('active', aba === 'quadra');
+      document.getElementById('tabBtnRua').classList.toggle('active', aba === 'rua');
+      document.getElementById('painelAbaQuadra').style.display = aba === 'quadra' ? 'flex' : 'none';
+      document.getElementById('painelAbaRua').style.display = aba === 'rua' ? 'flex' : 'none';
+
+      if (aba === 'quadra') {
+        document.getElementById('modalSelecionadoTxt').textContent = itemQuadraSelecionado
+          ? `Selecionado: QD ${itemQuadraSelecionado.quadra} - ${itemQuadraSelecionado.bairro}`
+          : 'Nenhum bairro selecionado';
+        document.getElementById('btnInserirModal').disabled = !itemQuadraSelecionado;
+        setTimeout(() => document.getElementById('modalInputQuadra').focus(), 60);
+      } else {
+        document.getElementById('modalSelecionadoTxt').textContent = itemRuaSelecionado
+          ? `Selecionado: ${itemRuaSelecionado.nome} (${itemRuaSelecionado.bairro})`
+          : 'Nenhuma rua selecionada';
+        document.getElementById('btnInserirModal').disabled = !itemRuaSelecionado;
+        setTimeout(() => document.getElementById('modalInputBuscaRua').focus(), 60);
+      }
+    }
+
+    function fecharModalBusca() {
+      document.getElementById('modalBusca').classList.remove('open');
+    }
+
+    function fecharModalFora(e) {
+      if (e.target.id === 'modalBusca') fecharModalBusca();
+    }
+
+    function filtrarBairrosPorQuadra() {
+      if (!baseQuadras.length) {
+        alert('Carregue primeiro o arquivo base_goiania_completa.json para buscar por quadra!');
+        return;
+      }
+      const qDigitada = normQuadra(document.getElementById('modalInputQuadra').value);
+      const container = document.getElementById('modalListaBairros');
+      container.innerHTML = '';
+      itemQuadraSelecionado = null;
+      document.getElementById('btnInserirModal').disabled = true;
+      document.getElementById('modalSelecionadoTxt').textContent = 'Nenhum bairro selecionado';
+
+      if (!qDigitada) {
+        document.getElementById('modalContadorQuadra').textContent = 'Digite um número de quadra válido.';
+        return;
+      }
+
+      const encontrados = baseQuadras.filter(item => {
+        const qReal = normQuadra(getQuadra(item)) || normQuadra(getQuadraCad(item));
+        return qReal === qDigitada || ehVariacaoQuadra(qDigitada, qReal);
+      });
+
+      const unicosPorBairroEQuadra = new Map();
+      encontrados.forEach(item => {
+        const b = getBairro(item);
+        const q = normQuadra(getQuadra(item)) || normQuadra(getQuadraCad(item)) || qDigitada;
+        const chave = `${b}|${q}`;
+        if (!unicosPorBairroEQuadra.has(chave)) {
+          unicosPorBairroEQuadra.set(chave, item);
+        }
+      });
+
+      const listaLimpa = Array.from(unicosPorBairroEQuadra.values());
+      listaLimpa.sort((a, b) => {
+        const cmpBairro = getBairro(a).localeCompare(getBairro(b));
+        if (cmpBairro !== 0) return cmpBairro;
+        return (getQuadra(a) || '').localeCompare(getQuadra(b) || '', 'pt-BR', { numeric: true });
+      });
+
+      document.getElementById('modalContadorQuadra').textContent =
+        `${listaLimpa.length} ocorrência(s) encontrada(s) para Quadra ${qDigitada} (incluindo variações A, B, C...). Clique para selecionar:`;
+
+      if (!listaLimpa.length) {
+        container.innerHTML = `<div style="padding:14px; color:#ef9a9a;">Nenhum bairro encontrado com a Quadra ${qDigitada} ou variações.</div>`;
+        return;
+      }
+
+      listaLimpa.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        const bairroNome = getBairro(item);
+        const qdOficial = getQuadra(item) || getQuadraCad(item) || qDigitada;
+        const ehVar = normQuadra(qdOficial) !== qDigitada;
+
+        div.innerHTML = `
+          <div>
+            <div class="item-titulo">${bairroNome}</div>
+            <div class="item-sub">Quadra <b>${qdOficial}</b> ${ehVar ? '<span style="color:#ffd54f;">(variação desmembrada)</span>' : ''}</div>
+          </div>
+          <div class="coord-sub">${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}</div>
+        `;
+
+        div.onclick = () => {
+          container.querySelectorAll('.result-item').forEach(el => el.classList.remove('selected'));
+          div.classList.add('selected');
+          itemQuadraSelecionado = { bairro: bairroNome, quadra: qdOficial, lat: item.lat, lng: item.lng };
+          document.getElementById('modalSelecionadoTxt').textContent = `Selecionado: QD ${qdOficial} - ${bairroNome}`;
+          document.getElementById('btnInserirModal').disabled = false;
+        };
+
+        container.appendChild(div);
+      });
+    }
+
+    function correspondeBuscaRua(nomeCandidato, termoDigitado, buscaExata) {
+      const candNorm = norm(nomeCandidato);
+      const termoNorm = norm(termoDigitado);
+
+      const nucleoTermo = termoNorm.replace(/^(RUA|R|AVENIDA|AV|ALAMEDA|AL)\b\s*/g, '').trim();
+      const nucleoCand = candNorm.replace(/^(RUA|R|AVENIDA|AV|ALAMEDA|AL)\b\s*/g, '').trim();
+
+      if (!nucleoTermo) return true;
+
+      const compTermo = nucleoTermo.replace(/\s+/g, '');
+      const compCand = nucleoCand.replace(/\s+/g, '');
+
+      const tokensTermo = nucleoTermo.split(' ').filter(Boolean);
+      const tokensCand = nucleoCand.split(' ').filter(Boolean);
+
+      if (buscaExata) {
+        if (tokensTermo.includes('UM')) {
+          return tokensTermo.every(t => tokensCand.includes(t));
+        }
+
+        const letrasTermo = compTermo.replace(/[0-9]/g, '');
+        const letrasCand = compCand.replace(/[0-9]/g, '');
+        const numsTermo = nucleoTermo.match(/[0-9]+/g) || [];
+        const numsCand = nucleoCand.match(/[0-9]+/g) || [];
+
+        if (letrasTermo.length >= 1 && numsTermo.length > 0) {
+          const siglaBate = (letrasCand === letrasTermo);
+          const numsBatem = numsTermo.length === numsCand.length && numsTermo.every((n, i) => n === numsCand[i]);
+          if (siglaBate && numsBatem) return true;
+        }
+
+        return tokensTermo.every(t => tokensCand.includes(t));
+      } else {
+        if (compCand.includes(compTermo)) return true;
+
+        const expandidos = tokensTermo.map(t => {
+          if (t === 'UM') return ['UM', '1'];
+          if (t === '1') return ['1', 'UM'];
+          return [t];
+        });
+        return expandidos.every(grupo =>
+          grupo.some(g => nucleoCand.includes(g) || compCand.includes(g))
+        );
+      }
+    }
+
+    function exibirQuadrasDaRua(ruaObj) {
+      const box = document.getElementById('boxQuadrasDaRua');
+      const titulo = document.getElementById('tituloQuadrasDaRua');
+      const chipsContainer = document.getElementById('listaChipsQuadras');
+      chipsContainer.innerHTML = '';
+
+      if (!baseQuadras.length || !ruaObj.lat || !ruaObj.lng) {
+        box.classList.remove('show');
+        return;
+      }
+
+      let proximas = baseQuadras
+        .map(q => ({
+          ...q,
+          dist: distanciaMetros(ruaObj.lat, ruaObj.lng, q.lat, q.lng)
+        }))
+        .filter(q => q.dist <= 650);
+
+      const bRuaNorm = norm(ruaObj.bairro);
+      if (bRuaNorm && bRuaNorm !== 'GOIANIA' && bRuaNorm !== 'SETOR NAO INFORMADO') {
+        const doMesmoBairro = proximas.filter(q => {
+          const bq = norm(getBairro(q));
+          return bq.includes(bRuaNorm) || bRuaNorm.includes(bq);
+        });
+        if (doMesmoBairro.length > 0) {
+          proximas = doMesmoBairro;
+        }
+      }
+
+      proximas.sort((a, b) => a.dist - b.dist);
+      const mapaQd = new Map();
+      proximas.forEach(item => {
+        const qNum = getQuadra(item) || getQuadraCad(item);
+        if (qNum && !mapaQd.has(qNum)) {
+          mapaQd.set(qNum, item);
+        }
+      });
+
+      const quadrasUnicas = Array.from(mapaQd.values());
+      quadrasUnicas.sort((a, b) => (getQuadra(a) || '').localeCompare(getQuadra(b) || '', 'pt-BR', { numeric: true }));
+
+      if (!quadrasUnicas.length) {
+        titulo.textContent = `Nenhuma quadra mapeada num raio de 650m de ${ruaObj.nome}. Digite a quadra abaixo se souber:`;
+        box.classList.add('show');
+        return;
+      }
+
+      const setorDetectado = getBairro(quadrasUnicas[0]);
+      if (ruaObj.bairro === 'GOIÂNIA' || ruaObj.bairro === 'SETOR NÃO INFORMADO') {
+        ruaObj.bairro = setorDetectado;
+        document.getElementById('modalSelecionadoTxt').textContent = `Selecionado: ${ruaObj.nome} (${ruaObj.bairro})`;
+      }
+
+      titulo.textContent = `Quadras encontradas na região de ${ruaObj.nome} (${setorDetectado}) — clique na quadra desejada:`;
+      box.classList.add('show');
+
+      quadrasUnicas.forEach(qItem => {
+        const qNum = getQuadra(qItem) || getQuadraCad(qItem);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qd-chip';
+        btn.textContent = `Qd ${qNum}`;
+        btn.title = `${getBairro(qItem)} — Quadra ${qNum} (${Math.round(qItem.dist)}m)`;
+
+        btn.onclick = () => {
+          chipsContainer.querySelectorAll('.qd-chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('modalInputQuadraOpcional').value = qNum;
+          itemRuaSelecionado.bairro = getBairro(qItem);
+          document.getElementById('modalSelecionadoTxt').textContent =
+            `Selecionado: ${ruaObj.nome} QD ${qNum} (${getBairro(qItem)})`;
+        };
+
+        chipsContainer.appendChild(btn);
+      });
+    }
+
+    async function pesquisarRuasNoModal() {
+      const termoDigitado = document.getElementById('modalInputBuscaRua').value.trim();
+      const buscaExata = document.getElementById('chkBuscaExataRua').checked;
+      const container = document.getElementById('modalListaRuas');
+      const contador = document.getElementById('modalContadorRua');
+      container.innerHTML = '';
+      document.getElementById('boxQuadrasDaRua').classList.remove('show');
+      itemRuaSelecionado = null;
+      document.getElementById('btnInserirModal').disabled = true;
+      document.getElementById('modalSelecionadoTxt').textContent = 'Nenhuma rua selecionada';
+
+      if (!termoDigitado) {
+        contador.textContent = 'Digite o nome ou sigla da rua acima.';
+        return;
+      }
+
+      const variacoes = gerarVariacoesSiglaRua(termoDigitado);
+      contador.textContent = `Pesquisando variações (${variacoes.slice(0, 4).join(', ')}...) em Goiânia...`;
+
+      const mapaUnico = new Map();
+      const token = document.getElementById('bearerToken').value.trim();
+
+      if (token) {
+        for (const termo of variacoes) {
+          try {
+            const url = `https://apis-goiania.geo360.com.br/cadastro/search/goiania/logradouro?q=${encodeURIComponent(termo)}`;
+            const res = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const lista = json.results || json || [];
+            lista.forEach(item => {
+              const nome = (item.nome || item.logradouro || '').toUpperCase().trim();
+              const bairro = (item.bairro || item.nome_bairro || '').toUpperCase().trim();
+              const chave = `${nome}|${bairro}`;
+              if (nome && !mapaUnico.has(chave)) {
+                mapaUnico.set(chave, {
+                  nome,
+                  bairro: bairro || 'SETOR NÃO INFORMADO',
+                  lat: item.latitude ? parseFloat(item.latitude) : null,
+                  lng: item.longitude ? parseFloat(item.longitude) : null
+                });
+              }
+            });
+          } catch (e) {}
+        }
+      }
+
+      const queriesOsm = [];
+      variacoes.forEach(v => {
+        queriesOsm.push(`Rua ${v}, Goiania, GO, Brasil`);
+      });
+      if (/^VM/i.test(variacoes[1] || '')) {
+        queriesOsm.push(`Rua ${variacoes[1]}, Vila Mutirao, Goiania, GO, Brasil`);
+      }
+      const queriesOsmUnicas = [...new Set(queriesOsm)].slice(0, 6);
+
+      for (const qOsm of queriesOsmUnicas) {
+        try {
+          const urlOsm = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=20&viewbox=-49.45,-16.53,-49.15,-16.82&bounded=1&q=${encodeURIComponent(qOsm)}`;
+          const resOsm = await fetch(urlOsm);
+          if (!resOsm.ok) continue;
+          const dadosOsm = await resOsm.json();
+          dadosOsm.forEach(item => {
+            const addr = item.address || {};
+            const nomeRua = (addr.road || item.name || '').toUpperCase().trim();
+            const bairro = (addr.suburb || addr.neighbourhood || addr.quarter || addr.city_district || '').toUpperCase().trim();
+            if (!nomeRua) return;
+            const chave = `${nomeRua}|${bairro}`;
+            if (!mapaUnico.has(chave)) {
+              mapaUnico.set(chave, {
+                nome: nomeRua,
+                bairro: bairro || 'GOIÂNIA',
+                lat: parseFloat(item.lat),
+                lng: parseFloat(item.lon)
+              });
+            }
+          });
+        } catch (e) {}
+      }
+
+      let resultados = Array.from(mapaUnico.values()).filter(r =>
+        correspondeBuscaRua(r.nome, termoDigitado, buscaExata)
+      );
+
+      resultados.sort((a, b) => a.nome.length - b.nome.length || a.nome.localeCompare(b.nome));
+
+      contador.textContent = `${resultados.length} rua(s) encontrada(s) (${buscaExata ? 'Busca Exata' : 'Busca Flexível'}). Clique em uma para ver as quadras:`;
+
+      if (!resultados.length) {
+        container.innerHTML = `<div style="padding:14px; color:#ef9a9a;">Nenhuma rua encontrada para "${termoDigitado}". Tente desmarcar a caixinha acima para buscar termos parecidos.</div>`;
+        return;
+      }
+
+      resultados.forEach(ruaObj => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        const coordStr = (ruaObj.lat && ruaObj.lng) ? `${ruaObj.lat.toFixed(5)}, ${ruaObj.lng.toFixed(5)}` : 'Sem coord.';
+
+        div.innerHTML = `
+          <div>
+            <div class="item-titulo">${ruaObj.nome}</div>
+            <div class="item-sub">Setor/Bairro: ${ruaObj.bairro}</div>
+          </div>
+          <div class="coord-sub">${coordStr}</div>
+        `;
+
+        div.onclick = () => {
+          container.querySelectorAll('.result-item').forEach(el => el.classList.remove('selected'));
+          div.classList.add('selected');
+          itemRuaSelecionado = ruaObj;
+          document.getElementById('modalSelecionadoTxt').textContent = `Selecionado: ${ruaObj.nome} (${ruaObj.bairro})`;
+          document.getElementById('btnInserirModal').disabled = false;
+          exibirQuadrasDaRua(ruaObj);
+        };
+
+        container.appendChild(div);
+      });
+    }
+
+    async function descobrirRuaPorCoordenada(lat, lng) {
+      const token = document.getElementById('bearerToken').value.trim();
+      if (token) {
+        try {
+          const url = `https://apis-goiania.geo360.com.br/cadastro/search/goiania/logradouro?lat=${lat}&lng=${lng}`;
+          const res = await fetch(url, { headers: { 'Authorization': `Bearer ${token}` } });
+          if (res.ok) {
+            const data = await res.json();
+            const lista = data.results || data || [];
+            if (Array.isArray(lista) && lista.length && lista[0].nome) {
+              return lista[0].nome.toUpperCase();
+            }
+          }
+        } catch (e) {}
+      }
+      try {
+        const resOsm = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+        if (resOsm.ok) {
+          const osm = await resOsm.json();
+          if (osm.address && osm.address.road) {
+            return osm.address.road.toUpperCase();
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    async function inserirSelecaoNaLista() {
+      const btn = document.getElementById('btnInserirModal');
+      const textarea = document.getElementById('inputLista');
+      const atual = textarea.value.trim();
+      let linhaPronta = '';
+
+      if (abaAtualModal === 'quadra') {
+        if (!itemQuadraSelecionado) return;
+        btn.disabled = true;
+        btn.textContent = 'Buscando rua...';
+
+        let ruaTexto = document.getElementById('modalInputRuaOpcional').value.trim().toUpperCase();
+        if (!ruaTexto) {
+          const ruaDescoberta = await descobrirRuaPorCoordenada(itemQuadraSelecionado.lat, itemQuadraSelecionado.lng);
+          ruaTexto = ruaDescoberta || 'RUA S/N';
+        }
+        linhaPronta = `${ruaTexto} QD ${itemQuadraSelecionado.quadra} ${itemQuadraSelecionado.bairro}`;
+      } else {
+        if (!itemRuaSelecionado) return;
+        const qdOpc = normQuadra(document.getElementById('modalInputQuadraOpcional').value);
+        const bairroLimpo = (itemRuaSelecionado.bairro === 'SETOR NÃO INFORMADO' || itemRuaSelecionado.bairro === 'GOIÂNIA')
+          ? ''
+          : itemRuaSelecionado.bairro;
+        linhaPronta = qdOpc
+          ? `${itemRuaSelecionado.nome} QD ${qdOpc} ${bairroLimpo}`.trim()
+          : `${itemRuaSelecionado.nome} ${bairroLimpo}`.trim();
+      }
+
+      textarea.value = atual ? `${atual}\n${linhaPronta}` : linhaPronta;
+      btn.textContent = '➕ Inserir na Lista';
+      fecharModalBusca();
+      document.getElementById('statusMsg').textContent = `Adicionado: ${linhaPronta}`;
+    }
+
+    function interpretarLinha(linhaRaw) {
+      let txt = linhaRaw.replace(/\|/g, ' ').replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+
+      let quadra = '';
+      const regexQuadra = /\b(?:QUADRA|QD|Q)[\s\-.:]*([0-9]+[A-Z]?)\b/i;
+      const matchQ = txt.match(regexQuadra);
+      if (matchQ) {
+        quadra = normQuadra(matchQ[1]);
+        txt = txt.replace(matchQ[0], ' |SEP| ');
+      }
+
+      let lote = '';
+      const regexLote = /\b(?:LOTE|LT|L)[\s\-.:]*([0-9]+[A-Z]?)\b/i;
+      const matchL = txt.match(regexLote);
+      if (matchL) {
+        lote = matchL[1].toUpperCase();
+        txt = txt.replace(matchL[0], ' ');
+      }
+
+      let rua = '';
+      let setor = '';
+
+      if (txt.includes('|SEP|')) {
+        const partes = txt.split('|SEP|');
+        rua = partes[0].replace(/\s+/g, ' ').trim();
+        setor = partes.slice(1).join(' ').replace(/\s+/g, ' ').trim();
+      } else {
+        rua = txt;
+      }
+
+      return { rua, quadra, lote, setor };
+    }
+
+    async function validarRuaOnlineRapido(ruaInput, setorInput) {
+      if (!ruaInput || ruaInput === 'RUA S/N') return null;
+
+      const chaveCache = `${norm(ruaInput)}|${norm(setorInput)}`;
+      if (cacheRuasLocal.has(chaveCache)) {
+        return cacheRuasLocal.get(chaveCache);
+      }
+
+      const token = document.getElementById('bearerToken').value.trim();
+      const tentativas = gerarVariacoesSiglaRua(ruaInput).slice(0, 3);
+      const setorNorm = norm(setorInput);
+
+      if (token) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const url = `https://apis-goiania.geo360.com.br/cadastro/search/goiania/logradouro?q=${encodeURIComponent(tentativas[0])}`;
+          const res = await fetch(url, {
+            headers: { 'Authorization': `Bearer ${token}` },
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const json = await res.json();
+            const lista = json.results || json || [];
+            const exatas = lista.filter(item => ehMesmaRua(ruaInput, item.nome || item.logradouro || ''));
+            if (exatas.length) {
+              const escolhida = (setorNorm && exatas.find(item => {
+                const b = norm(item.bairro || item.nome_bairro || '');
+                return b.includes(setorNorm) || setorNorm.includes(b);
+              })) || exatas[0];
+              cacheRuasLocal.set(chaveCache, escolhida);
+              return escolhida;
+            }
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const v = tentativas[1] || tentativas[0];
+        const prefixo = /^(RUA|R|AVENIDA|AV|ALAMEDA|AL)\b/i.test(v) ? '' : 'Rua ';
+        const qOsm = `${prefixo}${v}${setorInput ? ', ' + setorInput : ''}, Goiania, GO, Brasil`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        const urlOsm = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&viewbox=-49.45,-16.53,-49.15,-16.82&bounded=1&q=${encodeURIComponent(qOsm)}`;
+        const resOsm = await fetch(urlOsm, { signal: controller.signal });
+        clearTimeout(timer);
+        if (resOsm.ok) {
+          const dados = await resOsm.json();
+          const matchReal = dados.find(item => {
+            const addr = item.address || {};
+            return ehMesmaRua(ruaInput, addr.road || item.name || '');
+          });
+
+          if (matchReal) {
+            const addr = matchReal.address || {};
+            const obj = {
+              nome: (addr.road || ruaInput).toUpperCase(),
+              bairro: (addr.suburb || addr.neighbourhood || setorInput || '').toUpperCase(),
+              latitude: matchReal.lat,
+              longitude: matchReal.lon
+            };
+            cacheRuasLocal.set(chaveCache, obj);
+            return obj;
+          }
+        }
+      } catch (e) {}
+
+      cacheRuasLocal.set(chaveCache, null);
+      return null;
+    }
+
+    function filtrarListaPorSetor(lista, sNorm) {
+      if (!sNorm || !lista.length) return [];
+      const exato = lista.filter(c => {
+        const b = norm(getBairro(c));
+        return b === sNorm || b.includes(sNorm) || sNorm.includes(b);
+      });
+      if (exato.length) return exato;
+
+      const palavras = sNorm.split(' ').filter(p => p.length > 2 && p !== 'SOL' && p !== 'DAS' && p !== 'DOS' && p !== 'BRO');
+      for (const p of palavras) {
+        const parcial = lista.filter(c => norm(getBairro(c)).includes(p));
+        if (parcial.length) return parcial;
+      }
+      return [];
+    }
+
+    function buscarQuadraComVariacoes(setorCandidato, quadraAlvo, ruaApiObj) {
+      if (!baseQuadras.length || !quadraAlvo) return null;
+      const qNorm = normQuadra(quadraAlvo);
+      const sNorm = norm(setorCandidato);
+
+      const exatasTodas = baseQuadras.filter(item => {
+        const qReal = normQuadra(getQuadra(item)) || normQuadra(getQuadraCad(item));
+        return qReal === qNorm;
+      });
+      const exatasNoSetor = filtrarListaPorSetor(exatasTodas, sNorm);
+      if (exatasNoSetor.length > 0) {
+        return {
+          match: exatasNoSetor[0],
+          variacoesDisponiveis: [],
+          usouVariacao: false
+        };
+      }
+
+      const variacoesTodas = baseQuadras.filter(item => {
+        const qReal = normQuadra(getQuadra(item)) || normQuadra(getQuadraCad(item));
+        return ehVariacaoQuadra(qNorm, qReal);
+      });
+      const variacoesNoSetor = filtrarListaPorSetor(variacoesTodas, sNorm);
+
+      if (variacoesNoSetor.length > 0) {
+        const nomesUnicos = [...new Set(
+          variacoesNoSetor.map(x => getQuadra(x) || getQuadraCad(x)).filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+
+        let escolhida = variacoesNoSetor[0];
+        if (variacoesNoSetor.length > 1 && ruaApiObj && ruaApiObj.latitude && ruaApiObj.longitude) {
+          const rLat = parseFloat(ruaApiObj.latitude);
+          const rLng = parseFloat(ruaApiObj.longitude);
+          variacoesNoSetor.sort((a, b) =>
+            distanciaMetros(rLat, rLng, a.lat, a.lng) - distanciaMetros(rLat, rLng, b.lat, b.lng)
+          );
+          escolhida = variacoesNoSetor[0];
+        }
+
+        return {
+          match: escolhida,
+          variacoesDisponiveis: nomesUnicos,
+          usouVariacao: true
+        };
+      }
+
+      return null;
+    }
+
+    async function processarLista() {
+      const tInicio = performance.now();
+      const texto = document.getElementById('inputLista').value.trim();
+      if (!texto) return alert('Digite pelo menos um endereço!');
+
+      const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const tbody = document.getElementById('tabelaResultados');
+      const alertaBox = document.getElementById('alertaRuaBox');
+      tbody.innerHTML = '';
+      alertaBox.classList.remove('show');
+      alertaBox.innerHTML = '';
+      resultadosFinais = [];
+
+      const avisosGerais = [];
+
+      document.getElementById('statusMsg').textContent = `1/3 — Localizando ${linhas.length} quadra(s) na base oficial...`;
+
+      const itens = linhas.map((original, idx) => {
+        const parsed = interpretarLinha(original);
+        const buscaQdLocal = buscarQuadraComVariacoes(parsed.setor, parsed.quadra, null);
+        return {
+          idx,
+          numPonto: String(idx + 1).padStart(2, '0'),
+          original,
+          ...parsed,
+          buscaQd: buscaQdLocal,
+          ruaApi: null
+        };
+      });
+
+      const precisamValidacaoOnline = itens.filter(it =>
+        !it.buscaQd ||
+        !it.buscaQd.match ||
+        (it.buscaQd.variacoesDisponiveis && it.buscaQd.variacoesDisponiveis.length > 1)
+      );
+
+      if (precisamValidacaoOnline.length > 0) {
+        document.getElementById('statusMsg').textContent =
+          `2/3 — Validando ${precisamValidacaoOnline.length} endereço(s) complementar(es)...`;
+
+        for (let i = 0; i < precisamValidacaoOnline.length; i += 5) {
+          const lotePar = precisamValidacaoOnline.slice(i, i + 5);
+          await Promise.all(lotePar.map(async (it) => {
+            it.ruaApi = await validarRuaOnlineRapido(it.rua, it.setor);
+            const setorFallback = it.ruaApi ? (it.ruaApi.bairro || it.ruaApi.nome_bairro || '') : '';
+            if (!it.buscaQd || !it.buscaQd.match) {
+              it.buscaQd = buscarQuadraComVariacoes(it.setor, it.quadra, it.ruaApi) ||
+                           buscarQuadraComVariacoes(setorFallback, it.quadra, it.ruaApi);
+            } else if (it.buscaQd.variacoesDisponiveis.length > 1 && it.ruaApi) {
+              it.buscaQd = buscarQuadraComVariacoes(it.setor, it.quadra, it.ruaApi);
+            }
+          }));
+        }
+      }
+
+      const pontosParaOverpass = itens
+        .filter(it => it.buscaQd && it.buscaQd.match)
+        .map(it => ({ lat: it.buscaQd.match.lat, lng: it.buscaQd.match.lng }));
+
+      document.getElementById('statusMsg').textContent =
+        `3/3 — Projetando ${pontosParaOverpass.length} ponto(s) nas pistas das ruas em lote único...`;
+
+      const waysEmLote = await consultarViasEmLoteOverpass(pontosParaOverpass);
+
+      for (const it of itens) {
+        const { numPonto, original, rua, quadra, lote, setor, ruaApi, buscaQd } = it;
+        let nomeRuaOficial = ruaApi ? (ruaApi.nome || rua.toUpperCase()) : rua.toUpperCase();
+        const setorOficial = ruaApi
+          ? (ruaApi.bairro || ruaApi.nome_bairro || setor.toUpperCase())
+          : (buscaQd && buscaQd.match ? getBairro(buscaQd.match) : setor.toUpperCase());
+
+        let lat = null, lng = null, resultadoTxt = '-', statusTipo = 'ERRO', precisaoLabel = '', avisoLinha = '', avisoSufixo = '';
+
+        if (buscaQd && buscaQd.match) {
+          const quadraMatch = buscaQd.match;
+          const qdNumOficial = getQuadra(quadraMatch) || getQuadraCad(quadraMatch);
+          const bairroOficial = getBairro(quadraMatch);
+
+          const refRuaObj = ruaApi || { nome: nomeRuaOficial, bairro: bairroOficial };
+
+          const resSnap = resolverPontoComViasEmMemoria(
+            quadraMatch.lat,
+            quadraMatch.lng,
+            rua,
+            nomeRuaOficial,
+            refRuaObj,
+            bairroOficial,
+            waysEmLote
+          );
+
+          if (buscaQd.usouVariacao) {
+            const listaVars = buscaQd.variacoesDisponiveis.join(', ');
+            avisoSufixo = `ℹ️ Quadra ${quadra} cadastrada no mapa oficial como <b>${qdNumOficial}</b> (variações no setor: <b>${listaVars}</b>).`;
+            avisosGerais.push(
+              `<b>Ponto #${numPonto}:</b> Você digitou <b>Quadra ${quadra}</b> (${bairroOficial}), que no cadastro oficial aparece desmembrada como <b>${qdNumOficial}</b> (opções encontradas no setor: <b>${listaVars}</b>).`
+            );
+          }
+
+          if (resSnap && resSnap.tipo === 'EXATA_NA_RUA') {
+            lat = resSnap.lat;
+            lng = resSnap.lng;
+            nomeRuaOficial = resSnap.nomeVia;
+            resultadoTxt = `${resSnap.nomeVia} (em frente à QD ${qdNumOficial}${lote ? ' Lt ' + lote : ''} — ${bairroOficial})`;
+            statusTipo = 'RUA_QUADRA';
+            precisaoLabel = buscaQd.usouVariacao ? `Rua em Frente à Qd ${qdNumOficial}` : 'Rua em Frente à Quadra';
+          } else if (resSnap && resSnap.tipo === 'RUA_VIZINHA') {
+            lat = resSnap.lat;
+            lng = resSnap.lng;
+            const ruaBuscadaExib = nomeRuaOficial || rua.toUpperCase();
+            resultadoTxt = `${resSnap.nomeVia} — QUADRA ${qdNumOficial}${lote ? ' (Lt ' + lote + ')' : ''} (${bairroOficial})`;
+            avisoLinha = `⚠️ A Quadra ${qdNumOficial} não fica na ${ruaBuscadaExib}; a rua mais próxima dessa quadra é ${resSnap.nomeVia}.`;
+            statusTipo = 'RUA_VIZINHA';
+            precisaoLabel = `Quadra ${qdNumOficial} na ${resSnap.nomeVia}`;
+
+            avisosGerais.push(
+              `<b>Ponto #${numPonto}:</b> Você buscou <b>${ruaBuscadaExib}</b>, mas a <b>Quadra ${qdNumOficial} (${bairroOficial})</b> não passa por ela — a rua mais próxima dessa quadra é <b>${resSnap.nomeVia}</b>.`
+            );
+          } else {
+            lat = quadraMatch.lat;
+            lng = quadraMatch.lng;
+            resultadoTxt = `${bairroOficial} — CENTRO DA QUADRA ${qdNumOficial}${lote ? ' (Lt ' + lote + ')' : ''}`;
+            statusTipo = 'QUADRA';
+            precisaoLabel = `Centro da Qd ${qdNumOficial}`;
+          }
+        } else if (ruaApi && ruaApi.latitude && ruaApi.longitude) {
+          lat = parseFloat(ruaApi.latitude);
+          lng = parseFloat(ruaApi.longitude);
+          resultadoTxt = `Quadra ${quadra || '?'} não achada no JSON — caiu no eixo da ${nomeRuaOficial}`;
+          statusTipo = 'RUA';
+          precisaoLabel = 'Meio da Rua';
+        }
+
+        const tr = document.createElement('tr');
+        if (lat && lng) {
+          const qdExib = buscaQd && buscaQd.match ? (getQuadra(buscaQd.match) || quadra) : quadra;
+          let badge = '';
+          if (statusTipo === 'RUA_QUADRA') {
+            badge = `<span class="tag-rua-exata">🛣️ Rua / Qd ${qdExib}</span>`;
+          } else if (statusTipo === 'RUA_VIZINHA') {
+            badge = `<span class="tag-rua-vizinha">↪️ Na ${precisaoLabel.replace(/^Quadra [^\s]+ na /, '')}</span>`;
+          } else if (statusTipo === 'QUADRA') {
+            badge = `<span class="tag-quadra">🎯 Centro Qd ${qdExib}</span>`;
+          } else {
+            badge = `<span class="tag-rua">⚠️ Só Rua</span>`;
+          }
+
+          tr.innerHTML = `
+            <td data-label="Ponto"><b>#${numPonto}</b></td>
+            <td data-label="Digitado">${original}</td>
+            <td data-label="Rua / Setor">${nomeRuaOficial}${setorOficial ? ' (' + setorOficial + ')' : ''}</td>
+            <td data-label="Ponto de Parada">
+              <b>${resultadoTxt}</b>
+              ${avisoSufixo ? `<span class="aviso-sufixo">${avisoSufixo}</span>` : ''}
+              ${avisoLinha ? `<span class="aviso-inline">${avisoLinha}</span>` : ''}
+            </td>
+            <td data-label="Coordenada"><code>${lat.toFixed(6)}, ${lng.toFixed(6)}</code></td>
+            <td data-label="Precisão">${badge}</td>
+            <td data-label="Navegar" class="links">
+              <a class="link-maps" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank">Maps</a>
+              <a class="link-waze" href="https://waze.com/ul?ll=${lat},${lng}&navigate=yes" target="_blank">Waze</a>
+            </td>
+          `;
+
+          const ruaFinalExport = (statusTipo === 'RUA_VIZINHA')
+            ? precisaoLabel.replace(/^Quadra [^\s]+ na /, '')
+            : nomeRuaOficial;
+
+          resultadosFinais.push({
+            ponto: `#${numPonto}`,
+            original,
+            rua: ruaFinalExport,
+            setor: setor.toUpperCase() || setorOficial || (buscaQd && buscaQd.match ? getBairro(buscaQd.match) : ''),
+            quadra: qdExib || '-',
+            lote: lote || '',
+            precisao: precisaoLabel,
+            Name: `#${numPonto} - ${ruaFinalExport} Qd ${qdExib}${lote ? ' Lt ' + lote : ''}`,
+            Description: `${setor.toUpperCase() || setorOficial} | ${resultadoTxt}`,
+            Latitude: lat,
+            Longitude: lng
+          });
+        } else {
+          tr.innerHTML = `
+            <td data-label="Ponto"><b>#${numPonto}</b></td>
+            <td data-label="Digitado">${original}</td>
+            <td data-label="Rua / Setor">${rua.toUpperCase() || '-'} (${setor.toUpperCase() || '?'})</td>
+            <td data-label="Ponto de Parada" style="color:#ef9a9a;">Não encontrado</td>
+            <td data-label="Coordenada">-</td>
+            <td data-label="Precisão"><span class="tag-erro">Não achou</span></td>
+            <td data-label="Navegar">-</td>
+          `;
+        }
+        tbody.appendChild(tr);
+      }
+
+      if (avisosGerais.length > 0) {
+        alertaBox.innerHTML = `
+          <div><strong>⚠️ Avisos de Localização / Desmembramento de Quadra:</strong></div>
+          ${avisosGerais.map(msg => `<div class="alerta-item">${msg}</div>`).join('')}
+        `;
+        alertaBox.classList.add('show');
+      }
+
+      const tempoSeg = ((performance.now() - tInicio) / 1000).toFixed(2);
+      document.getElementById('statusMsg').textContent =
+        `⚡ Pronto em ${tempoSeg}s! ${resultadosFinais.length} de ${linhas.length} ponto(s) localizado(s).`;
+    }
+
+        function exportarPlanilha() {
+      const cabecalho = 'Name,Description,Setor,Quadra,Lote,Precisao,Latitude,Longitude\n';
+      const linhas = resultadosFinais.map(r =>
+        `"${r.Name.replace(/"/g, '""')}","${r.Description.replace(/"/g, '""')}","${r.setor.replace(/"/g, '""')}","${r.quadra}","${r.lote}","${r.precisao}",${r.Latitude},${r.Longitude}`
+      ).join('\n');
+
+      const blob = new Blob(['\uFEFF' + cabecalho + linhas], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rota_eaquiuai_planilha.csv';
+      a.click();
+      document.getElementById('statusMsg').textContent = 'Planilha CSV exportada com sucesso!';
+    }
+
+    function exportarPDF() {
+      const dataHoje = new Date().toLocaleDateString('pt-BR');
+      const linhasHtml = resultadosFinais.map(r => `
+        <tr>
+          <td style="text-align:center; font-weight:bold;">${r.ponto}</td>
+          <td>${r.rua}${r.lote ? ' (Lt ' + r.lote + ')' : ''}</td>
+          <td><b>Qd ${r.quadra}</b></td>
+          <td>${r.setor}</td>
+          <td style="font-family:monospace;">${r.Latitude.toFixed(6)}, ${r.Longitude.toFixed(6)}</td>
+          <td>${r.precisao}</td>
+        </tr>
+      `).join('');
+
+      const janelaPdf = window.open('', '_blank');
+      const scriptFechamento = '<' + '/script>';
+      janelaPdf.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Romaneio É AQUI UAI - ${dataHoje}</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #111; padding: 20px; }
+            h2 { margin: 0 0 4px 0; }
+            .info { color: #555; font-size: 13px; margin-bottom: 16px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #999; padding: 7px 9px; text-align: left; }
+            th { background: #eee; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:14px;">
+            <button onclick="window.print()" style="padding:10px 16px; font-weight:bold; cursor:pointer;">🖨️ Imprimir / Salvar como PDF</button>
+          </div>
+          <h2>É AQUI UAI — Romaneio de Entregas</h2>
+          <div class="info">Data: ${dataHoje} &nbsp;|&nbsp; Total de pontos localizados: ${resultadosFinais.length}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Ponto</th>
+                <th>Logradouro</th>
+                <th>Quadra</th>
+                <th>Setor</th>
+                <th>Coordenadas (Lat, Lng)</th>
+                <th>Precisão</th>
+              </tr>
+            </thead>
+            <tbody>${linhasHtml}</tbody>
+          </table>
+          <script>window.onload = () => { setTimeout(() => window.print(), 300); };${scriptFechamento}
+        </body>
+        </html>
+      `);
+      janelaPdf.document.close();
+      document.getElementById('statusMsg').textContent = 'Romaneio PDF aberto!';
+    }
+
+    async function exportarTexto() {
+      const dataHoje = new Date().toLocaleDateString('pt-BR');
+      const cabecalho = `ROTA É AQUI UAI (${dataHoje}) - ${resultadosFinais.length} PONTOS\n========================================\n\n`;
+      const corpo = resultadosFinais.map(r =>
+        `${r.ponto} | ${r.rua} - Qd ${r.quadra}${r.lote ? ' Lt ' + r.lote : ''} (${r.setor})\nCoord: ${r.Latitude}, ${r.Longitude} [${r.precisao}]\nMaps: https://www.google.com/maps?q=${r.Latitude},${r.Longitude}`
+      ).join('\n----------------------------------------\n');
+
+      const textoCompleto = cabecalho + corpo;
+
+      try {
+        await navigator.clipboard.writeText(textoCompleto);
+      } catch (e) {}
+
+      const blob = new Blob([textoCompleto], { type: 'text/plain;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'rota_eaquiuai_texto.txt';
+      a.click();
+      document.getElementById('statusMsg').textContent = 'Arquivo .TXT baixado e texto copiado para colar onde quiser!';
+    }
+  </script>
+</body>
+</html>
